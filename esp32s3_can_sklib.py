@@ -1,0 +1,122 @@
+from collections import defaultdict
+from skidl import Pin, Part, Alias, SchLib, SKIDL, TEMPLATE
+
+from skidl.pin import pin_types
+
+SKIDL_lib_version = '0.0.1'
+
+esp32s3_can = SchLib(tool=SKIDL).add_parts(*[
+        Part(**{ 'name':'USB_C_Receptacle_USB2.0', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'USB_C_Receptacle_USB2.0'}), 'ref_prefix':'J', 'fplist':None, 'footprint':'Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='A1',name='GND',func=pin_types.PASSIVE),
+            Pin(num='A12',name='GND',func=pin_types.PASSIVE),
+            Pin(num='B1',name='GND',func=pin_types.PASSIVE),
+            Pin(num='B12',name='GND',func=pin_types.PASSIVE),
+            Pin(num='A4',name='VBUS',func=pin_types.PASSIVE),
+            Pin(num='A9',name='VBUS',func=pin_types.PASSIVE),
+            Pin(num='B4',name='VBUS',func=pin_types.PASSIVE),
+            Pin(num='B9',name='VBUS',func=pin_types.PASSIVE),
+            Pin(num='A5',name='CC1',func=pin_types.BIDIR),
+            Pin(num='B5',name='CC2',func=pin_types.BIDIR),
+            Pin(num='A6',name='D+',func=pin_types.BIDIR),
+            Pin(num='B6',name='D+',func=pin_types.BIDIR),
+            Pin(num='A7',name='D-',func=pin_types.BIDIR),
+            Pin(num='B7',name='D-',func=pin_types.BIDIR),
+            Pin(num='A8',name='SBU1',func=pin_types.BIDIR),
+            Pin(num='B8',name='SBU2',func=pin_types.BIDIR),
+            Pin(num='SH',name='SHIELD',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'R', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'R'}), 'ref_prefix':'R', 'fplist':None, 'footprint':'Resistor_SMD:R_0402_1005Metric', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='1',func=pin_types.PASSIVE),
+            Pin(num='2',name='2',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'Polyfuse', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'Polyfuse'}), 'ref_prefix':'F', 'fplist':None, 'footprint':'Fuse:Fuse_1206_3216Metric', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='1',func=pin_types.PASSIVE),
+            Pin(num='2',name='2',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'USBLC6-2SC6', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'USBLC6-2SC6'}), 'ref_prefix':'U', 'fplist':None, 'footprint':'Package_TO_SOT_SMD:SOT-23-6', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='IO1',func=pin_types.PASSIVE),
+            Pin(num='2',name='GND',func=pin_types.PASSIVE),
+            Pin(num='3',name='IO2',func=pin_types.PASSIVE),
+            Pin(num='4',name='IO2',func=pin_types.PASSIVE),
+            Pin(num='5',name='VBUS',func=pin_types.PASSIVE),
+            Pin(num='6',name='IO1',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'AP2112K-3.3', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'AP2112K-3.3'}), 'ref_prefix':'U', 'fplist':None, 'footprint':'Package_TO_SOT_SMD:SOT-23-5', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='VIN',func=pin_types.PWRIN),
+            Pin(num='2',name='GND',func=pin_types.PWRIN),
+            Pin(num='3',name='EN',func=pin_types.INPUT),
+            Pin(num='4',name='NC',func=pin_types.NOCONNECT),
+            Pin(num='5',name='VOUT',func=pin_types.PWROUT)] }),
+        Part(**{ 'name':'C', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'C'}), 'ref_prefix':'C', 'fplist':None, 'footprint':'Capacitor_SMD:C_0805_2012Metric', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='1',func=pin_types.PASSIVE),
+            Pin(num='2',name='2',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'LED', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'LED'}), 'ref_prefix':'D', 'fplist':None, 'footprint':'LED_SMD:LED_0603_1608Metric', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='K',func=pin_types.PASSIVE),
+            Pin(num='2',name='A',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'ESP32-S3-WROOM-1', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'ESP32-S3-WROOM-1'}), 'ref_prefix':'U', 'fplist':None, 'footprint':'RF_Module:ESP32-S3-WROOM-1', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='GND',func=pin_types.PWRIN),
+            Pin(num='2',name='3V3',func=pin_types.PWRIN),
+            Pin(num='3',name='EN',func=pin_types.INPUT),
+            Pin(num='4',name='IO4',func=pin_types.BIDIR),
+            Pin(num='5',name='IO5',func=pin_types.BIDIR),
+            Pin(num='6',name='IO6',func=pin_types.BIDIR),
+            Pin(num='7',name='IO7',func=pin_types.BIDIR),
+            Pin(num='8',name='IO15',func=pin_types.BIDIR),
+            Pin(num='9',name='IO16',func=pin_types.BIDIR),
+            Pin(num='10',name='IO17',func=pin_types.BIDIR),
+            Pin(num='11',name='IO18',func=pin_types.BIDIR),
+            Pin(num='12',name='IO8',func=pin_types.BIDIR),
+            Pin(num='13',name='IO19',func=pin_types.BIDIR),
+            Pin(num='14',name='IO20',func=pin_types.BIDIR),
+            Pin(num='15',name='IO3',func=pin_types.BIDIR),
+            Pin(num='16',name='IO46',func=pin_types.BIDIR),
+            Pin(num='17',name='IO9',func=pin_types.BIDIR),
+            Pin(num='18',name='IO10',func=pin_types.BIDIR),
+            Pin(num='19',name='IO11',func=pin_types.BIDIR),
+            Pin(num='20',name='IO12',func=pin_types.BIDIR),
+            Pin(num='21',name='IO13',func=pin_types.BIDIR),
+            Pin(num='22',name='IO14',func=pin_types.BIDIR),
+            Pin(num='23',name='IO21',func=pin_types.BIDIR),
+            Pin(num='24',name='IO47',func=pin_types.BIDIR),
+            Pin(num='25',name='IO48',func=pin_types.BIDIR),
+            Pin(num='26',name='IO45',func=pin_types.BIDIR),
+            Pin(num='27',name='IO0',func=pin_types.BIDIR),
+            Pin(num='28',name='IO35',func=pin_types.BIDIR),
+            Pin(num='29',name='IO36',func=pin_types.BIDIR),
+            Pin(num='30',name='IO37',func=pin_types.BIDIR),
+            Pin(num='31',name='IO38',func=pin_types.BIDIR),
+            Pin(num='32',name='IO39',func=pin_types.BIDIR),
+            Pin(num='33',name='IO40',func=pin_types.BIDIR),
+            Pin(num='34',name='IO41',func=pin_types.BIDIR),
+            Pin(num='35',name='IO42',func=pin_types.BIDIR),
+            Pin(num='36',name='RXD0',func=pin_types.BIDIR),
+            Pin(num='37',name='TXD0',func=pin_types.BIDIR),
+            Pin(num='38',name='IO2',func=pin_types.BIDIR),
+            Pin(num='39',name='IO1',func=pin_types.BIDIR),
+            Pin(num='40',name='GND',func=pin_types.PWRIN),
+            Pin(num='41',name='GND',func=pin_types.PWRIN)] }),
+        Part(**{ 'name':'SW_Push', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'SW_Push'}), 'ref_prefix':'SW', 'fplist':None, 'footprint':'Button_Switch_SMD:SW_SPST_TL3342', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='1',func=pin_types.PASSIVE),
+            Pin(num='2',name='2',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'Conn_01x04', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'Conn_01x04'}), 'ref_prefix':'J', 'fplist':None, 'footprint':'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='1',func=pin_types.PASSIVE),
+            Pin(num='2',name='2',func=pin_types.PASSIVE),
+            Pin(num='3',name='3',func=pin_types.PASSIVE),
+            Pin(num='4',name='4',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'SN65HVD230', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'SN65HVD230'}), 'ref_prefix':'U', 'fplist':None, 'footprint':'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='D',func=pin_types.INPUT),
+            Pin(num='2',name='GND',func=pin_types.PWRIN),
+            Pin(num='3',name='VCC',func=pin_types.PWRIN),
+            Pin(num='4',name='R',func=pin_types.OUTPUT),
+            Pin(num='5',name='Vref',func=pin_types.OUTPUT),
+            Pin(num='6',name='CANL',func=pin_types.BIDIR),
+            Pin(num='7',name='CANH',func=pin_types.BIDIR),
+            Pin(num='8',name='Rs',func=pin_types.INPUT)] }),
+        Part(**{ 'name':'SolderJumper_2_Open', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'SolderJumper_2_Open'}), 'ref_prefix':'JP', 'fplist':None, 'footprint':'Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='1',func=pin_types.PASSIVE),
+            Pin(num='2',name='2',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'PESD2CAN', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'PESD2CAN'}), 'ref_prefix':'D', 'fplist':None, 'footprint':'Package_TO_SOT_SMD:SOT-23', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='K1',func=pin_types.PASSIVE),
+            Pin(num='2',name='K2',func=pin_types.PASSIVE),
+            Pin(num='3',name='A',func=pin_types.PASSIVE)] }),
+        Part(**{ 'name':'Conn_CAN_3P', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'Conn_CAN_3P'}), 'ref_prefix':'J', 'fplist':None, 'footprint':'Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal', 'keywords':None, 'description':'', 'datasheet':None, 'pins':[
+            Pin(num='1',name='CANH',func=pin_types.PASSIVE),
+            Pin(num='2',name='CANL',func=pin_types.PASSIVE),
+            Pin(num='3',name='GND',func=pin_types.PASSIVE),
+            Pin(num='MP',name='MP',func=pin_types.PASSIVE)] })])

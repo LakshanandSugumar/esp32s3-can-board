@@ -1,0 +1,7 @@
+(version 1)
+
+# The stock GCT USB4105 footprint (manufacturer land pattern) puts the A1/B12 GND
+# pads 0.18 mm from the NPTH plastic locating-peg holes. Allow that for J1 only.
+(rule "USB-C locating pegs"
+   (constraint hole_clearance (min 0.15mm))
+   (condition "A.Parent == 'J1' && B.Parent == 'J1'"))
